@@ -213,6 +213,18 @@ export default function MyGuidesPage() {
           Your saved OAuth setup guides, available in this browser.
         </p>
       </header>
+      <div className="rounded-lg border border-amber-200 bg-amber-50 p-4">
+  <h2 className="text-sm font-semibold text-amber-900">
+    AI-Generated Guides — Verify Before Implementation
+  </h2>
+  <p className="mt-2 text-sm leading-6 text-amber-800">
+    Saved guides contain AI-generated OAuth guidance that has not been
+    independently verified. Scopes, provider requirements, approval
+    processes, documentation links, and timelines may be incomplete
+    or change over time. Confirm all details with the provider’s
+    official documentation before implementation.
+  </p>
+</div>
 
       {guides.length === 0 ? (
         <section className="rounded-xl border p-8 text-center">

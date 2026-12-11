@@ -319,10 +319,19 @@ function downloadGuidePDF() {
           )}
         </button>
 
-        <p className="text-xs text-muted-foreground">
-          AI-generated results may contain inaccuracies. Verify requirements
-          against official provider documentation before implementation.
-        </p>
+       <div className="rounded-lg border border-amber-200 bg-amber-50 p-4">
+  <h2 className="text-sm font-semibold text-amber-900">
+    AI-Generated Guidance — Not Independently Verified
+  </h2>
+
+  <p className="mt-2 text-sm leading-6 text-amber-800">
+    OAuth Launchpad uses Gemini to generate a structured starting guide
+    based on your application and use case. Generated instructions,
+    scopes, documentation links, and approval requirements may be
+    incomplete or inaccurate. Verify provider-specific details against
+    official documentation before implementation.
+  </p>
+</div>
       </form>
 
       {guide && (
