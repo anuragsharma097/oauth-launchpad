@@ -141,10 +141,9 @@ export default function MyGuidesPage() {
   addSection("Prerequisites", guide.prerequisites);
   addSection("Setup Steps", guide.setupSteps);
   addSection("Required Scopes", guide.requiredScopes);
-  addSection(
-    "Verification Requirements",
-    guide.verificationRequirements
-  );
+addText("Verification Requirements", true);
+addText(String(guide.verificationRequirements || "Not specified"));
+y += 3;
   addSection("Common Blockers", guide.commonBlockers);
   addSection("What the AI Agent Can Do", guide.agentCanDo);
   addSection("What a Human Must Do", guide.humanMustDo);
@@ -179,9 +178,9 @@ export default function MyGuidesPage() {
       <div className="mt-4">
         <h3 className="font-medium">{title}</h3>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
-          {items.map((item, i) => (
-            <li key={i}>{item}</li>
-          ))}
+         {(Array.isArray(items) ? items : [items]).map((item, i) => (
+  <li key={i}>{String(item)}</li>
+))}
         </ul>
       </div>
     );

@@ -206,7 +206,46 @@ function downloadGuidePDF() {
         throw new Error(data.error || "Guide generation failed.");
       }
 
-      setGuide(data.guide);
+      console.log("API guide response:", data.guide);
+
+console.log(
+  "Array fields:",
+  Object.entries(data.guide).map(([key, value]) => ({
+    key,
+    type: typeof value,
+    isArray: Array.isArray(value),
+  }))
+);
+
+console.log("Generated guide:", data.guide);
+const rawGuide = data.guide;
+
+const normalizeArray = (value: unknown): string[] => {
+  if (Array.isArray(value)) {
+    return value.map(String);
+  }
+
+  if (typeof value === "string" && value.trim()) {
+    return [value];
+  }
+
+  return [];
+};
+
+const normalizedGuide: Guide = {
+  ...rawGuide,
+  prerequisites: normalizeArray(rawGuide.prerequisites),
+  setupSteps: normalizeArray(rawGuide.setupSteps),
+  requiredScopes: normalizeArray(rawGuide.requiredScopes),
+  verificationRequirements: normalizeArray(rawGuide.verificationRequirements),
+  commonBlockers: normalizeArray(rawGuide.commonBlockers),
+  agentCanDo: normalizeArray(rawGuide.agentCanDo),
+  humanMustDo: normalizeArray(rawGuide.humanMustDo),
+  officialDocumentation: normalizeArray(rawGuide.officialDocumentation),
+  uncertainties: normalizeArray(rawGuide.uncertainties),
+};
+
+setGuide(normalizedGuide);
     } catch (err) {
       setError(
         err instanceof Error
@@ -219,25 +258,31 @@ function downloadGuidePDF() {
   }
 
   function Section({
-    title,
-    items,
-  }: {
-    title: string;
-    items?: string[];
-  }) {
-    if (!items?.length) return null;
+  title,
+  items,
+}: {
+  title: string;
+  items?: string[] | string;
+}) {
+  const normalizedItems = Array.isArray(items)
+    ? items
+    : typeof items === "string"
+      ? [items]
+      : [];
 
-    return (
-      <section className="rounded-xl border bg-card p-5">
-        <h2 className="font-semibold">{title}</h2>
-        <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-muted-foreground">
-          {items.map((item, index) => (
-            <li key={index}>{item}</li>
-          ))}
-        </ul>
-      </section>
-    );
-  }
+  if (normalizedItems.length === 0) return null;
+
+  return (
+    <section>
+      <h2 className="font-semibold">{title}</h2>
+      <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-muted-foreground">
+        {normalizedItems.map((item, index) => (
+          <li key={index}>{item}</li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
   return (
     <div className="mx-auto max-w-3xl space-y-8">
